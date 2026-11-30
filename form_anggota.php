@@ -97,6 +97,10 @@ unset($_SESSION['errors'], $_SESSION['old'], $_SESSION['sukses_data']);
         th {
             background: #e9eef8;
         }
+
+        .inline {
+            display: inline;
+        }
     </style>
 </head>
 
@@ -137,7 +141,8 @@ unset($_SESSION['errors'], $_SESSION['old'], $_SESSION['sukses_data']);
                 <td><?php echo htmlspecialchars($alamat); ?></td>
             </tr>
         </table>
-        <p><a href="form_anggota.php">Isi form lagi</a></p>
+        <button class="inline"><a href="form_anggota.php">Isi form lagi</a></button>
+        <button class="inline"><a href="data.php">Lihat Data</a></button>
 
     <?php } else { ?>
         <form action="proses_anggota.php" method="post">

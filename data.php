@@ -39,11 +39,21 @@ $jumlah = mysqli_num_rows($hasil);
         .inline {
             display: inline;
         }
+
+        .tombol a {
+            text-decoration: none;
+            color: black;
+        }
     </style>
 </head>
 
 <body>
     <h1>Data Anggota Perpustakaan</h1>
+
+    <button class="tombol"><a href="form_anggota.php">Tambah Anggota</a></button>
+
+    <br><br>
+
     <table>
         <tr>
             <th>No</th>
@@ -67,11 +77,19 @@ $jumlah = mysqli_num_rows($hasil);
                 <td><?php echo htmlspecialchars($baris['jenis_anggota']); ?></td>
                 <td><?php echo htmlspecialchars($baris['alamat']); ?></td>
                 <td>
-                    <a href="detail.php?id=<?php echo (int) $baris['id'] ?>">Detail</a>
-                    <form action="hapus.php" class="inline" method="post" onsubmit="return confirm('Yakin ingin menghapus data ini?')" ;>
-                        <input type="hidden" name="id" value="<?php echo (int) $baris['id']; ?>">
+                    <!-- Detail -->
+                    <button class="tombol"><a href="detail.php?id=<?php echo (int) $baris['id'] ?>">Detail</a></button>
+
+                    <!-- Hapus -->
+                    <form action="hapus_anggota.php" class="inline" method="post" onsubmit="return confirm('Yakin ingin menghapus data ini?')" ;>
+                        <input type="hidden" name="id" value="<?= $baris['id']; ?>">
                         <button type="submit">Hapus</button>
                     </form>
+
+                    <!-- Edit -->
+                    <button class="tombol">
+                        <a href="edit_anggota.php?id=<?= $baris['id']; ?>">Edit</a>
+                    </button>
                 </td>
             </tr>
         <?php } ?>
